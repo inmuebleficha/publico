@@ -128,15 +128,23 @@ espera y revisa de nuevo antes de tocar nada más.
 
 ### Despliegue (GitHub Actions)
 
-- El workflow `.github/workflows/static.yml` usa **`actions/deploy-pages@v4`**. No se debe subir a
-  `v5`: con Node 24 falla de forma persistente con
-  `No artifacts named "github-pages" were found` (comprobado el 2026-11-21).
+- El workflow `.github/workflows/static.yml` separa **upload y deploy en dos trabajos**
+  (`build` sube el artefacto, `deploy` con `needs: build` lo publica). Esta es la estructura de los
+  starter workflows de GitHub; en un solo trabajo `deploy-pages` consulta la lista de artefactos
+  apenas se finaliza la subida y a veces la lista viene vacía →
+  `No artifacts named "github-pages" were found` (carrera conocida:
+  https://github.com/actions/deploy-pages/issues/451; le pasó a INM-021/022 el 2026-12-22).
+  Versiones vigentes: `checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v5`,
+  `deploy-pages@v5`. **No re-ejecutar el job fallido**: la re-ejecución sube un segundo artefacto
+  `github-pages` y el deploy falla con `Multiple artifacts`; lo correcto es un push nuevo (run nuevo)
+  o arreglar el workflow como aquí.
 - El estado se consulta en la API pública de GitHub
   (`/repos/inmuebleficha/publico/deployments` → `statuses_url`); los logs de Actions sin token
-  devuelven 403, pero las anotaciones del job sí se pueden leer por API.
+  devuelven 403, pero las anotaciones del job sí se pueden leer por API
+  (`/commits/{sha}/check-runs` → `/annotations`), que es como se diagnosticó la carrera.
 - Si un despliegue queda en `failure` o pasa de ~1 hora en "Queued", un push nuevo lo destraba
   (aunque sea `git commit --allow-empty` seguido de `git push`).
-- **Verificación posterior**: 19 fichas en vivo, `data/listings.js` con el total y los valores
+- **Verificación posterior**: 21 fichas en vivo, `data/listings.js` con el total y los valores
   nuevos, `ficha-INM-XXX.html` con su `og:image`, y que los medios referenciados respondan 200
   (los retirados deben dar 404). Ejemplo de comprobación: leer
   `https://inmuebleficha.github.io/publico/data/listings.js` y comparar con el local.

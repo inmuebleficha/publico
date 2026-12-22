@@ -15,21 +15,30 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# El upload y el deploy van en trabajos separados (con `needs`): si corren en el
+# mismo trabajo, deploy-pages consulta la lista de artefactos apenas se finaliza la
+# subida y a veces la lista viene vacia ("No artifacts named github-pages").
+# Ver https://github.com/actions/deploy-pages/issues/451
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
+
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
