@@ -2,7 +2,8 @@
 
 ## Estado actual
 
-El catálogo publica **19 inmuebles** (INM-001 a INM-019, sin huecos). Cada uno tiene su carpeta en el
+El catálogo prepara **21 inmuebles** (INM-001 a INM-019 más INM-021 e INM-022; INM-020 sigue en el
+disco sin descripción y sin publicar). Cada uno tiene su carpeta en el
 disco local con el código delante (`INM-008 aptoNormandia`) y su ficha estática
 `ficha-INM-XXX.html` con Open Graph propia.
 

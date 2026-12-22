@@ -1368,5 +1368,111 @@ window.PROPERTY_LISTINGS = [
       }
     ],
     "plans": []
+  },
+  {
+    "id": "INM-021",
+    "type": "Apartamento",
+    "title": "Apartamento · 89 m² · Cedro Salazar",
+    "zone": "Cedro Salazar, Bogotá",
+    "operation": "Venta",
+    "price": 496000000,
+    "rentPrice": null,
+    "priceIncludesAdmin": false,
+    "administration": 602000,
+    "area": 89,
+    "areaLabel": null,
+    "privateArea": null,
+    "lotArea": null,
+    "floor": 1,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "parking": 1,
+    "features": [
+      "parking",
+      "security"
+    ],
+    "description": "Apartamento en venta de 89 m² con vista interior, ubicado en el primer piso (torre 2, apartamento 103), con acceso por escaleras y parqueadero propio cubierto. Cuenta con 3 habitaciones, 2 baños, sala-comedor, cocina integral y zona de lavandería; piso laminado en habitaciones y zona social, piso cerámico en baños y cocina. El edificio cuenta con vigilancia privada las 24 horas. Cerca a almacenes de cadena como Ara y D1, paraderos del SITP y con acceso por la carrera 8A. Régimen de propiedad horizontal. Estrato 4, antigüedad 37 años, gas natural. Precio $496.000.000; administración $602.000.",
+    "descriptionStatus": "Tomada de descripcion.txt de la carpeta (2026-12-22)",
+    "missingDescription": false,
+    "published": false,
+    "cover": "assets/listings/INM-021/photo-01.jpg",
+    "horizontalPhotos": [
+      "assets/listings/INM-021/photo-01.jpg",
+      "assets/listings/INM-021/photo-02.jpg",
+      "assets/listings/INM-021/photo-03.jpg",
+      "assets/listings/INM-021/photo-04.jpg",
+      "assets/listings/INM-021/photo-05.jpg",
+      "assets/listings/INM-021/photo-06.jpg",
+      "assets/listings/INM-021/photo-07.jpg",
+      "assets/listings/INM-021/photo-08.jpg"
+    ],
+    "verticalPhotos": [],
+    "squarePhotos": [],
+    "videos": [],
+    "videosPendingReview": false,
+    "videosWithheldReason": null,
+    "plans": [],
+    "negocio": {
+      "modalidad": "co_broker",
+      "aceptaCoBroker": true,
+      "reparto": {
+        "agencia": 50,
+        "broker": 50
+      },
+      "texto": "Trabajo con co-broker 50/50, posible tercería 1-1-1."
+    }
+  },
+  {
+    "id": "INM-022",
+    "type": "Apartamento",
+    "title": "Apartamento · 77 m² · El Contador",
+    "zone": "El Contador, Bogotá",
+    "operation": "Venta",
+    "price": 455000000,
+    "rentPrice": null,
+    "priceIncludesAdmin": false,
+    "administration": 374404,
+    "area": 77,
+    "areaLabel": null,
+    "privateArea": null,
+    "lotArea": null,
+    "floor": 1,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "parking": 1,
+    "features": [
+      "parking",
+      "security"
+    ],
+    "description": "Apartamento en venta de 77 m² con vista interior, ubicado en el primer piso (torre 1, apartamento 101), con acceso por hall de la torre y parqueadero propio. Cuenta con 3 habitaciones, 2 baños, sala-comedor, cocina integral y zona de lavandería; piso laminado en habitaciones y zona social y porcelanato en baños y cocina. El conjunto cuenta con vigilancia privada y depósito. Cerca al Centro Comercial Cedritos 151, almacenes Carulla, Éxito y Panamericana, Universidad El Bosque, parque Contador y Country Club, y estación de Transmilenio Alcalá; con acceso por la Calle 134 y la Carrera 19. Estrato 5, antigüedad 34 años, gas natural. Precio $455.000.000; administración $374.404.",
+    "descriptionStatus": "Tomada de descripcion.txt de la carpeta (2026-12-22)",
+    "missingDescription": false,
+    "published": false,
+    "cover": "assets/listings/INM-022/photo-01.jpg",
+    "horizontalPhotos": [
+      "assets/listings/INM-022/photo-01.jpg",
+      "assets/listings/INM-022/photo-02.jpg",
+      "assets/listings/INM-022/photo-03.jpg",
+      "assets/listings/INM-022/photo-04.jpg",
+      "assets/listings/INM-022/photo-05.jpg",
+      "assets/listings/INM-022/photo-06.jpg",
+      "assets/listings/INM-022/photo-07.jpg",
+      "assets/listings/INM-022/photo-08.jpg"
+    ],
+    "verticalPhotos": [],
+    "squarePhotos": [],
+    "videos": [],
+    "videosPendingReview": false,
+    "videosWithheldReason": null,
+    "plans": [],
+    "negocio": {
+      "modalidad": "co_broker",
+      "aceptaCoBroker": true,
+      "reparto": {
+        "agencia": 50,
+        "broker": 50
+      },
+      "texto": "Trabajo con co-broker 50/50, posible tercería 1-1-1."
+    }
   }
 ];
