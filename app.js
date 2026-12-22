@@ -77,7 +77,10 @@ function listingCard(listing) {
   const image = mediaImage(cover, listing.title || listing.type, "card-image", placeholder);
   if (image) visual.append(image);
   const hasPhotos = [...(listing.horizontalPhotos || []), ...(listing.verticalPhotos || []), ...(listing.squarePhotos || [])].length > 0;
-  const badge = make("span", "status-badge", listing.cover?.includes("placeholders/") ? "Imagen referencial" : "Fotografías disponibles");
+  const badge = make("span", "status-badge", listing.status
+    ? listing.status
+    : listing.cover?.includes("placeholders/") ? "Imagen referencial" : "Fotografías disponibles");
+  if (listing.status) badge.classList.add("status-badge-sold");
   visual.append(badge);
 
   const body = make("div", "card-body");
@@ -288,6 +291,13 @@ function renderDetail(listings) {
     ? `${listing.type} · Imagen referencial`
     : `${listing.type} · ${listing.id}`));
   root.append(cover);
+
+  if (listing.status) {
+    const estado = make("section", "detail-status");
+    estado.append(make("p", "eyebrow", "ESTADO DEL INMUEBLE"));
+    estado.append(make("p", "detail-status-text", listing.status));
+    root.append(estado);
+  }
 
   if (listing.negocio && listing.negocio.aceptaCoBroker) {
     const broker = make("section", "detail-broker");

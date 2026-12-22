@@ -231,6 +231,7 @@ h1, h2, h3, p { margin-top: 0; }
 .listing-card:hover .card-image { transform: scale(1.025); }
 .card-visual.is-placeholder .card-image { object-fit: cover; }
 .status-badge { position: absolute; left: 12px; top: 12px; padding: 7px 9px; color: var(--ink); background: #f4f3eeeb; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+.status-badge-sold { color: #fff; background: #8a2f2f; }
 .card-body { padding: 18px 17px 13px; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 8px; }
 .listing-code { color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
@@ -304,6 +305,11 @@ h1, h2, h3, p { margin-top: 0; }
 .detail-broker { margin: 0 0 30px; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--accent-pale); }
 .detail-broker .eyebrow { margin: 0 0 5px; }
 .detail-broker-text { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.5; }
+
+/* Estado del inmueble (vendido) */
+.detail-status { margin: 0 0 30px; padding: 16px 20px; border-left: 3px solid #8a2f2f; background: #f7ecec; }
+.detail-status .eyebrow { margin: 0 0 5px; color: #8a2f2f; }
+.detail-status-text { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 24px; letter-spacing: .02em; }
 
 /* Planos y documentación técnica */
 .media-plan { padding: 54px 0 0; }

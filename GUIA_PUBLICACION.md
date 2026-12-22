@@ -97,6 +97,10 @@ con el lado mayor a 1600 px. Las fichas estáticas también necesitan regenerars
 - **`features`**: vocabulario cerrado a `balcony`, `parking`, `elevator`, `security`
   (etiquetas en `FEATURE_LABELS` de `app.js` y casillas en `index.html`); no se agregan valores
   nuevos sin ampliar los dos lugares a la vez.
+- **Estado del inmueble**: el campo opcional `status` (ej. `"Vendido"`) agrega un aviso rojo en la
+  tarjeta del catálogo, una franja "ESTADO DEL INMUEBLE" en la ficha y el texto en el `<title>` y en
+  los metadatos Open Graph (para que la vista previa de WhatsApp también lo muestre). Sin `status`,
+  la tarjeta conserva su aviso habitual. Ej. INM-006.
 - **Sin precio**: `price: null` y `rentPrice: null` → la tarjeta muestra "Precio por confirmar";
   nunca se inventa una cifra.
 - **Precio con "administración incluida"**: se publica como **Arriendo** — `operation: "Arriendo"`,

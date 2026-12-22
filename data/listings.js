@@ -393,6 +393,7 @@ window.PROPERTY_LISTINGS = [
     "descriptionStatus": "Borrador basado en ficha; validar",
     "missingDescription": false,
     "published": false,
+    "status": "Vendido",
     "cover": "assets/listings/INM-006/photo-09.jpg",
     "horizontalPhotos": [
       "assets/listings/INM-006/photo-09.jpg",
