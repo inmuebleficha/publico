@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-El catálogo prepara **21 inmuebles** (INM-001 a INM-019 más INM-021 e INM-022; INM-020 sigue en el
+El catálogo prepara **22 inmuebles** (INM-001 a INM-019, INM-021 a INM-023; INM-020 sigue en el
 disco sin descripción y sin publicar). Cada uno tiene su carpeta en el
 disco local con el código delante (`INM-008 aptoNormandia`) y su ficha estática
 `ficha-INM-XXX.html` con Open Graph propia.
@@ -80,8 +80,10 @@ con el lado mayor a 1600 px. Las fichas estáticas también necesitan regenerars
   (`-frames:v 1`).
 - `dataNegocio.txt` de cada carpeta indica la situación comercial. Las fichas compartidas con bróker
   50/50 muestran el aviso "Trabajo con co-broker 50/50, posible tercería 1-1-1."; las de captación
-  directa no muestran aviso. El detalle completo se guarda en `inventario/negocio.json`, fuera de la
-  carpeta publicada.
+  directa no muestran aviso; las marcadas **"En tercería"** (INM-023) muestran el texto propio
+  "En tercería no se puede trabajar con otros broker." (`app.js` pinta la sección cuando hay
+  `negocio.aceptaCoBroker` o `negocio.texto`). El detalle completo se guarda en
+  `inventario/negocio.json`, fuera de la carpeta publicada.
 - **Fotos nuevas**: se reescalan a 1600 px de lado mayor, se guardan como JPEG sin EXIF/GPS, se
   deduplican por MD5 y se clasifican en `horizontalPhotos`, `verticalPhotos` y `squarePhotos`
   (el carrusel muestra secciones separadas con contador `n/total`).
@@ -144,7 +146,7 @@ espera y revisa de nuevo antes de tocar nada más.
   (`/commits/{sha}/check-runs` → `/annotations`), que es como se diagnosticó la carrera.
 - Si un despliegue queda en `failure` o pasa de ~1 hora en "Queued", un push nuevo lo destraba
   (aunque sea `git commit --allow-empty` seguido de `git push`).
-- **Verificación posterior**: 21 fichas en vivo, `data/listings.js` con el total y los valores
+- **Verificación posterior**: 22 fichas en vivo, `data/listings.js` con el total y los valores
   nuevos, `ficha-INM-XXX.html` con su `og:image`, y que los medios referenciados respondan 200
   (los retirados deben dar 404). Ejemplo de comprobación: leer
   `https://inmuebleficha.github.io/publico/data/listings.js` y comparar con el local.

@@ -1475,5 +1475,68 @@
       },
       "texto": "Trabajo con co-broker 50/50, posible tercería 1-1-1."
     }
+  },
+  {
+    "id": "INM-023",
+    "type": "Apartamento",
+    "title": "Apartamento · 121 m² · La Soledad",
+    "zone": "La Soledad, Teusaquillo, Bogotá",
+    "operation": "Venta",
+    "price": 589000000,
+    "rentPrice": null,
+    "priceIncludesAdmin": false,
+    "administration": 585000,
+    "area": 121,
+    "areaLabel": null,
+    "privateArea": 113,
+    "lotArea": null,
+    "floor": 2,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "parking": 1,
+    "features": [
+      "parking",
+      "security"
+    ],
+    "description": "Apartamento en venta de 121 m² en La Soledad, a dos cuadras del Parkway y con acceso a la Carrera 30 y la Calle 26, en un edificio esquinero de segundo piso sin ascensor, con acabados y carpintería originales en condiciones funcionales: una buena base para modernizar los espacios. Cuenta con sala-comedor, hall de alcobas, 3 habitaciones con closet (walking closet en la alcoba principal), 2 baños completos, cocina, patio de ropas, habitación y baño de servicio, depósito en el sótano y parqueadero cubierto con puerta automatizada; todos los espacios tienen vista exterior e iluminación natural, y el conjunto ofrece vigilancia diurna, zona arborizada y parques cercanos. Precio $589.000.000 (negociable); administración $585.000. Estrato 4, piso 2, sin ascensor.",
+    "descriptionStatus": "Tomada de descripcion.txt de la carpeta (2026-12-30)",
+    "missingDescription": false,
+    "published": false,
+    "cover": "assets/listings/INM-023/photo-01.jpg",
+    "horizontalPhotos": [
+      "assets/listings/INM-023/photo-01.jpg",
+      "assets/listings/INM-023/photo-02.jpg",
+      "assets/listings/INM-023/photo-03.jpg",
+      "assets/listings/INM-023/photo-04.jpg",
+      "assets/listings/INM-023/photo-05.jpg",
+      "assets/listings/INM-023/photo-06.jpg",
+      "assets/listings/INM-023/photo-07.jpg",
+      "assets/listings/INM-023/photo-08.jpg",
+      "assets/listings/INM-023/photo-09.jpg",
+      "assets/listings/INM-023/photo-10.jpg",
+      "assets/listings/INM-023/photo-11.jpg",
+      "assets/listings/INM-023/photo-12.jpg",
+      "assets/listings/INM-023/photo-13.jpg",
+      "assets/listings/INM-023/photo-14.jpg",
+      "assets/listings/INM-023/photo-15.jpg",
+      "assets/listings/INM-023/photo-16.jpg"
+    ],
+    "verticalPhotos": [],
+    "squarePhotos": [],
+    "videos": [
+      {
+        "path": "assets/listings/INM-023/video-01.mp4",
+        "poster": "assets/listings/INM-023/video-01.jpg"
+      }
+    ],
+    "videosPendingReview": false,
+    "videosWithheldReason": null,
+    "plans": [],
+    "negocio": {
+      "modalidad": "terceria",
+      "aceptaCoBroker": false,
+      "reparto": null,
+      "texto": "En tercería no se puede trabajar con otros broker."
+    }
   }
 ]

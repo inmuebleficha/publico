@@ -299,7 +299,7 @@ function renderDetail(listings) {
     root.append(estado);
   }
 
-  if (listing.negocio && listing.negocio.aceptaCoBroker) {
+  if (listing.negocio && (listing.negocio.aceptaCoBroker || listing.negocio.texto)) {
     const broker = make("section", "detail-broker");
     broker.append(make("p", "eyebrow", "MODALIDAD DE VENTA"));
     broker.append(make("p", "detail-broker-text", listing.negocio.texto || ""));
