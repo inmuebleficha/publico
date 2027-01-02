@@ -172,11 +172,11 @@ function listingCard(listing) {
   visual.append(badge);
 
   // Carrusel: fotoIndex (cover) primero, luego horizontales + verticales (sin duplicar la cover)
-  const cover = listing.cover;
+  const coverPath = listing.cover;
   const horizontals = listing.horizontalPhotos || [];
   const verticals = listing.verticalPhotos || [];
-  const allOtherPhotos = [...horizontals, ...verticals].filter(p => p !== cover);
-  const carouselPhotos = cover ? [cover, ...allOtherPhotos] : allOtherPhotos;
+  const allOtherPhotos = [...horizontals, ...verticals].filter(p => p !== coverPath);
+  const carouselPhotos = coverPath ? [coverPath, ...allOtherPhotos] : allOtherPhotos;
 
   if (carouselPhotos.length > 1) {
     const carousel = createCardCarousel(listing.id, carouselPhotos);
