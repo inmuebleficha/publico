@@ -266,6 +266,7 @@
     "descriptionStatus": "Actualizado desde descripcion.txt (zona Salitre, Gran Reserva, 12/11); validar",
     "missingDescription": false,
     "published": false,
+    "status": "Vendido",
     "cover": "assets/listings/INM-005/photo-01.jpg",
     "horizontalPhotos": [
       "assets/listings/INM-005/photo-01.jpg",
@@ -1149,7 +1150,7 @@
     "title": "Apartamento · 65 m² · La Calleja",
     "zone": "La Calleja, Usaquén, Bogotá",
     "operation": "Venta",
-    "price": 517625000,
+    "price": 485000000,
     "rentPrice": null,
     "priceIncludesAdmin": false,
     "administration": null,
@@ -1170,6 +1171,7 @@
     "descriptionStatus": "Borrador basado en ficha; validar",
     "missingDescription": false,
     "published": false,
+    "status": "Bajo de precio",
     "cover": "assets/listings/INM-017/photo-01.jpg",
     "horizontalPhotos": [
       "assets/listings/INM-017/photo-01.jpg",
