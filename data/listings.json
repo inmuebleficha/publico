@@ -1538,5 +1538,83 @@
       "reparto": null,
       "texto": "En tercería no se puede trabajar con otros broker."
     }
+  },
+  {
+    "id": "INM-024",
+    "type": "Apartamento",
+    "title": "Apartamento · 110 m² · Teusaquillo/Galerías",
+    "zone": "Teusaquillo, cerca CC Galerías, Bogotá",
+    "operation": "Venta",
+    "price": 470000000,
+    "rentPrice": null,
+    "priceIncludesAdmin": false,
+    "administration": 150000,
+    "area": 110,
+    "areaLabel": null,
+    "privateArea": null,
+    "lotArea": null,
+    "floor": null,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "parking": 1,
+    "features": [
+      "parking"
+    ],
+    "description": "Apartamento en venta de 110 m² en el sector Banco Central Teusaquillo, cerca a la calle 53 con carrera 16 y a 5 minutos del CC Galerías. Cuenta con 3 habitaciones, 2 baños, cuarto y baño de servicio (CBS), cocina integral, piso laminado, garaje y acabados clásicos en buen estado. Interior, bien iluminado, ventanas grandes. Edificio de 40 años con portería diurna. Cerca a D1, Farmatodo, Ara, bancos, rutas del SITP, universidades e instituciones. Precio $470.000.000; administración $150.000.",
+    "descriptionStatus": "Tomada de descripcion.txt de la carpeta (2026-12-30)",
+    "missingDescription": false,
+    "published": false,
+    "cover": "assets/listings/INM-024/photo-01.jpg",
+    "horizontalPhotos": [
+      "assets/listings/INM-024/photo-03.jpg",
+      "assets/listings/INM-024/photo-04.jpg",
+      "assets/listings/INM-024/photo-08.jpg"
+    ],
+    "verticalPhotos": [
+      "assets/listings/INM-024/photo-01.jpg",
+      "assets/listings/INM-024/photo-02.jpg",
+      "assets/listings/INM-024/photo-05.jpg",
+      "assets/listings/INM-024/photo-06.jpg",
+      "assets/listings/INM-024/photo-07.jpg",
+      "assets/listings/INM-024/photo-09.jpg",
+      "assets/listings/INM-024/photo-10.jpg",
+      "assets/listings/INM-024/photo-11.jpg",
+      "assets/listings/INM-024/photo-12.jpg",
+      "assets/listings/INM-024/photo-13.jpg",
+      "assets/listings/INM-024/photo-14.jpg",
+      "assets/listings/INM-024/photo-15.jpg",
+      "assets/listings/INM-024/photo-16.jpg",
+      "assets/listings/INM-024/photo-17.jpg",
+      "assets/listings/INM-024/photo-18.jpg",
+      "assets/listings/INM-024/photo-19.jpg",
+      "assets/listings/INM-024/photo-20.jpg",
+      "assets/listings/INM-024/photo-21.jpg",
+      "assets/listings/INM-024/photo-22.jpg",
+      "assets/listings/INM-024/photo-23.jpg",
+      "assets/listings/INM-024/photo-24.jpg",
+      "assets/listings/INM-024/photo-25.jpg",
+      "assets/listings/INM-024/photo-26.jpg",
+      "assets/listings/INM-024/photo-27.jpg",
+      "assets/listings/INM-024/photo-28.jpg"
+    ],
+    "squarePhotos": [],
+    "videos": [
+      {
+        "path": "assets/listings/INM-024/video-01.mp4",
+        "poster": "assets/listings/INM-024/video-01.jpg"
+      }
+    ],
+    "videosPendingReview": false,
+    "videosWithheldReason": null,
+    "plans": [],
+    "negocio": {
+      "modalidad": "co_broker",
+      "aceptaCoBroker": true,
+      "reparto": {
+        "agencia": 50,
+        "broker": 50
+      },
+      "texto": "Trabajo con co-broker 50/50, posible tercería 1-1-1."
+    }
   }
 ]

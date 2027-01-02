@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-El catálogo prepara **22 inmuebles** (INM-001 a INM-019, INM-021 a INM-023; INM-020 sigue en el
+El catálogo prepara **23 inmuebles** (INM-001 a INM-019, INM-021 a INM-024; INM-020 sigue en el
 disco sin descripción y sin publicar). Cada uno tiene su carpeta en el
 disco local con el código delante (`INM-008 aptoNormandia`) y su ficha estática
 `ficha-INM-XXX.html` con Open Graph propia.
@@ -146,7 +146,7 @@ espera y revisa de nuevo antes de tocar nada más.
   (`/commits/{sha}/check-runs` → `/annotations`), que es como se diagnosticó la carrera.
 - Si un despliegue queda en `failure` o pasa de ~1 hora en "Queued", un push nuevo lo destraba
   (aunque sea `git commit --allow-empty` seguido de `git push`).
-- **Verificación posterior**: 22 fichas en vivo, `data/listings.js` con el total y los valores
+- **Verificación posterior**: 23 fichas en vivo, `data/listings.js` con el total y los valores
   nuevos, `ficha-INM-XXX.html` con su `og:image`, y que los medios referenciados respondan 200
   (los retirados deben dar 404). Ejemplo de comprobación: leer
   `https://inmuebleficha.github.io/publico/data/listings.js` y comparar con el local.
