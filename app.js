@@ -72,7 +72,7 @@ function createCardCarousel(listingId, photos) {
 
   const carousel = make("div", "card-carousel");
   carousel.setAttribute("role", "group");
-  carousel.setAttribute("aria-label", `Galería de fotos horizontales para ${listingId}`);
+  carousel.setAttribute("aria-label", `Galería de fotos para ${listingId}`);
 
   const viewport = make("div", "card-carousel-viewport");
   const track = make("div", "card-carousel-track");
@@ -83,7 +83,7 @@ function createCardCarousel(listingId, photos) {
     slide.setAttribute("aria-roledescription", "slide");
     slide.setAttribute("aria-label", `Foto ${index + 1} de ${photos.length}`);
 
-    const image = mediaImage(path, `${listingId}, foto horizontal ${index + 1}`, "card-carousel-image");
+    const image = mediaImage(path, `${listingId}, foto ${index + 1}`, "card-carousel-image");
     if (!image) return;
     slide.append(image);
     track.append(slide);
@@ -115,8 +115,16 @@ function createCardCarousel(listingId, photos) {
     next.disabled = index >= total - 1;
   };
 
-  prev.addEventListener("click", () => viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" }));
-  next.addEventListener("click", () => viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" }));
+  // CRÍTICO: stopPropagation para que no navegue a la ficha
+  const stopNav = (e) => { e.stopPropagation(); e.preventDefault(); };
+  prev.addEventListener("click", (e) => { stopNav(e); viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" }); });
+  next.addEventListener("click", (e) => { stopNav(e); viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" }); });
+  // También en mousedown/touchstart para capturar antes
+  prev.addEventListener("mousedown", stopNav);
+  next.addEventListener("mousedown", stopNav);
+  prev.addEventListener("touchstart", stopNav, { passive: false });
+  next.addEventListener("touchstart", stopNav, { passive: false });
+
   viewport.addEventListener("scroll", () => window.requestAnimationFrame(update), { passive: true });
   window.addEventListener("resize", update);
 
@@ -163,10 +171,10 @@ function listingCard(listing) {
   if (listing.status) badge.classList.add("status-badge-sold");
   visual.append(badge);
 
-  // Carrusel de fotos horizontales (si hay más de 1)
-  const horizontalPhotos = listing.horizontalPhotos || [];
-  if (horizontalPhotos.length > 1) {
-    const carousel = createCardCarousel(listing.id, horizontalPhotos);
+  // Carrusel combinado: horizontales + verticales (si hay más de 1 en total)
+  const allPhotos = [...(listing.horizontalPhotos || []), ...(listing.verticalPhotos || [])];
+  if (allPhotos.length > 1) {
+    const carousel = createCardCarousel(listing.id, allPhotos);
     if (carousel) visual.append(carousel);
   }
 
