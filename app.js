@@ -67,6 +67,86 @@ function mediaImage(path, alt, className = "", fallbackPath = null) {
   return image;
 }
 
+function createCardCarousel(listingId, photos) {
+  if (!photos || photos.length <= 1) return null;
+
+  const carousel = make("div", "card-carousel");
+  carousel.setAttribute("role", "group");
+  carousel.setAttribute("aria-label", `Galería de fotos horizontales para ${listingId}`);
+
+  const viewport = make("div", "card-carousel-viewport");
+  const track = make("div", "card-carousel-track");
+
+  photos.forEach((path, index) => {
+    const slide = make("figure", "card-carousel-slide");
+    slide.setAttribute("role", "group");
+    slide.setAttribute("aria-roledescription", "slide");
+    slide.setAttribute("aria-label", `Foto ${index + 1} de ${photos.length}`);
+
+    const image = mediaImage(path, `${listingId}, foto horizontal ${index + 1}`, "card-carousel-image");
+    if (!image) return;
+    slide.append(image);
+    track.append(slide);
+  });
+
+  if (!track.childElementCount) return null;
+  viewport.append(track);
+  carousel.append(viewport);
+
+  const total = track.childElementCount;
+
+  // Botones de navegación
+  const prev = make("button", "card-carousel-button card-carousel-prev", "‹");
+  prev.type = "button";
+  prev.setAttribute("aria-label", `Foto anterior de ${listingId}`);
+  const next = make("button", "card-carousel-button card-carousel-next", "›");
+  next.type = "button";
+  next.setAttribute("aria-label", `Foto siguiente de ${listingId}`);
+
+  // Contador
+  const counter = make("span", "card-carousel-counter", `1 / ${total}`);
+  counter.setAttribute("aria-live", "polite");
+
+  const update = () => {
+    const step = viewport.clientWidth || 1;
+    const index = Math.min(total - 1, Math.max(0, Math.round(viewport.scrollLeft / step)));
+    counter.textContent = `${index + 1} / ${total}`;
+    prev.disabled = index <= 0;
+    next.disabled = index >= total - 1;
+  };
+
+  prev.addEventListener("click", () => viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" }));
+  next.addEventListener("click", () => viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" }));
+  viewport.addEventListener("scroll", () => window.requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update);
+
+  // Soporte swipe táctil
+  let startX = 0;
+  let startScrollLeft = 0;
+  viewport.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    startScrollLeft = viewport.scrollLeft;
+  }, { passive: true });
+  viewport.addEventListener("touchmove", (e) => {
+    const x = e.touches[0].clientX;
+    const diff = startX - x;
+    viewport.scrollLeft = startScrollLeft + diff;
+  }, { passive: true });
+  viewport.addEventListener("touchend", () => {
+    // Snap to nearest slide after swipe
+    setTimeout(() => {
+      const step = viewport.clientWidth || 1;
+      const index = Math.round(viewport.scrollLeft / step);
+      viewport.scrollTo({ left: index * step, behavior: "smooth" });
+    }, 50);
+  }, { passive: true });
+
+  carousel.append(prev, next, counter);
+  update();
+
+  return carousel;
+}
+
 function listingCard(listing) {
   const link = make("a", "listing-card");
   link.href = `ficha-${listing.id}.html`;
@@ -82,6 +162,13 @@ function listingCard(listing) {
     : listing.cover?.includes("placeholders/") ? "Imagen referencial" : "Fotografías disponibles");
   if (listing.status) badge.classList.add("status-badge-sold");
   visual.append(badge);
+
+  // Carrusel de fotos horizontales (si hay más de 1)
+  const horizontalPhotos = listing.horizontalPhotos || [];
+  if (horizontalPhotos.length > 1) {
+    const carousel = createCardCarousel(listing.id, horizontalPhotos);
+    if (carousel) visual.append(carousel);
+  }
 
   const body = make("div", "card-body");
   const meta = make("div", "card-meta");
