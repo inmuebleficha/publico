@@ -171,10 +171,15 @@ function listingCard(listing) {
   if (listing.status) badge.classList.add("status-badge-sold");
   visual.append(badge);
 
-  // Carrusel combinado: horizontales + verticales (si hay más de 1 en total)
-  const allPhotos = [...(listing.horizontalPhotos || []), ...(listing.verticalPhotos || [])];
-  if (allPhotos.length > 1) {
-    const carousel = createCardCarousel(listing.id, allPhotos);
+  // Carrusel: fotoIndex (cover) primero, luego horizontales + verticales (sin duplicar la cover)
+  const cover = listing.cover;
+  const horizontals = listing.horizontalPhotos || [];
+  const verticals = listing.verticalPhotos || [];
+  const allOtherPhotos = [...horizontals, ...verticals].filter(p => p !== cover);
+  const carouselPhotos = cover ? [cover, ...allOtherPhotos] : allOtherPhotos;
+
+  if (carouselPhotos.length > 1) {
+    const carousel = createCardCarousel(listing.id, carouselPhotos);
     if (carousel) visual.append(carousel);
   }
 
